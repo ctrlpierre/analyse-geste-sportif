@@ -1,12 +1,12 @@
-# Estimation de Pose et Analyse Cinématique : Application au Tennis
+# Pose Estimation and Kinematic Analysis: Application to Tennis
 
 ![Python](https://img.shields.io/badge/Python-3.x-blue?style=flat&logo=python)
 ![MMPose](https://img.shields.io/badge/MMPose-OpenMMLab-red?style=flat)
 ![Colab](https://img.shields.io/badge/Google_Colab-Compatible-orange?style=flat&logo=google-colab)
 
-Ce projet a été réalisé dans le cadre de notre **Double Licence Mathématiques-Informatique**. Il vise à analyser le geste technique du coup droit au tennis en utilisant des techniques de vision par ordinateur (Pose Estimation) et d'analyse cinématique.
+This project was carried out as part of our **Double Major in Mathematics and Computer Science**. It aims to analyze the technical movement of the tennis forehand using computer vision techniques (Pose Estimation) and kinematic analysis.
 
-## Auteurs
+## Authors
 * **Bastien BABU**
 * **Jérémy CLAUX**
 * **Pierre PARODI**
@@ -14,54 +14,54 @@ Ce projet a été réalisé dans le cadre de notre **Double Licence Mathématiqu
 
 ---
 
-## Description du Projet
+## Project Description
 
-L'objectif est d'extraire des données biomécaniques précises à partir d'une simple vidéo de tennisman, puis de modéliser le mouvement pour analyser la vitesse et prédire la trajectoire future du bras.
+The objective is to extract precise biomechanical data from a simple video of a tennis player, then to model the movement to analyze the speed and predict the future trajectory of the arm.
 
-### Fonctionnalités principales :
-1.  **Détection de pose (Human Pose Estimation) :** Utilisation du modèle **HRNet** (High-Resolution Net) via la librairie MMPose pour identifier 17 points clés (keypoints) du corps.
-2.  **Analyse Cinématique :**
-    * Calcul des vitesses et accélérations du poignet.
-    * Visualisation des trajectoires en 2D.
-    * Lissage des données par moyenne mobile pour réduire le bruit de détection.
-3.  **Prédiction :** Tentative de prédiction de la trajectoire future du mouvement via un réseau de neurones récurrents (**LSTM**).
+### Main Features:
+1.  **Pose Detection (Human Pose Estimation):** Use of the **HRNet** (High-Resolution Net) model via the MMPose library to identify 17 body keypoints.
+2.  **Kinematic Analysis:**
+    * Calculation of wrist speeds and accelerations.
+    * Visualization of 2D trajectories.
+    * Data smoothing by moving average to reduce detection noise.
+3.  **Prediction:** Attempt to predict the future trajectory of the movement via a recurrent neural network (**LSTM**).
 
-### Choix Techniques :
-* **Modèle :** Nous avons privilégié **HRNet** sur CPU pour sa précision spatiale et sa robustesse aux occlusions, après avoir expérimenté avec *RTMPose* (dont l'implémentation GPU s'est avérée instable sur notre environnement).
-* **Données :** Traitement image par image pour garantir la stabilité des calculs cinématiques.
-
----
-
-## Installation et Utilisation
-
-Ce projet a été conçu pour tourner sur **Google Colab** afin de faciliter la gestion des dépendances complexes de `mmcv` et `mmpose`.
-
-### Lancer le projet :
-1.  Ouvrez le notebook principal : `notebooks/main_analyse_hrnet.ipynb`.
-2.  Cliquez sur le badge "Open in Colab" (si vous hébergez le dépôt sur GitHub).
-3.  Exécutez les cellules séquentiellement. Le script gère l'installation des librairies `mmpose`, `mmdet` et `mmcv-lite` automatiquement.
-
-### Structure des fichiers :
-* `notebooks/main_analyse_hrnet.ipynb` : Le code complet (installation, inférence, analyse graphique, LSTM).
-* `notebooks/experiments/` : Contient nos tentatives d'installation de modèles GPU (RTMPose).
-* `report/` : Le rapport complet du projet au format PDF avec les explications détaillées.
+### Technical Choices:
+* **Model:** We favored **HRNet** on CPU for its spatial accuracy and robustness to occlusions, after experimenting with *RTMPose* (whose GPU implementation proved unstable in our environment).
+* **Data:** Frame-by-frame processing to guarantee the stability of kinematic calculations.
 
 ---
 
-## Résultats
+## Installation and Usage
 
-Nous avons réussi à :
-* Générer un squelette fluide du joueur en mouvement.
-* Tracer la courbe de vitesse du poignet (« la boucle » du coup droit).
-* Identifier les limitations de l'analyse 2D (écrasement des perspectives faussant certains angles).
+This project was designed to run on **Google Colab** in order to facilitate the management of the complex dependencies of `mmcv` and `mmpose`.
 
-> Voir le [Rapport complet](report/Rapport_Estimation_Pose.pdf) pour les graphiques détaillés.
+### Run the project:
+1.  Open the main notebook: `notebooks/main_analyse_hrnet.ipynb`.
+2.  Click on the "Open in Colab" badge (if you are hosting the repository on GitHub).
+3.  Execute the cells sequentially. The script handles the installation of the `mmpose`, `mmdet`, and `mmcv-lite` libraries automatically.
+
+### File Structure:
+* `notebooks/main_analyse_hrnet.ipynb`: The complete code (installation, inference, graphical analysis, LSTM).
+* `notebooks/experiments/`: Contains our attempts to install GPU models (RTMPose).
+* `report/`: The complete project report in PDF format with detailed explanations.
 
 ---
 
-## Technologies utilisées
+## Results
+
+We successfully:
+* Generated a fluid skeleton of the player in motion.
+* Traced the wrist speed curve (the forehand "loop").
+* Identified the limitations of 2D analysis (flattening of perspectives distorting certain angles).
+
+> See the [Complete Report](report/Rapport_Estimation_Pose.pdf) for detailed graphs.
+
+---
+
+## Technologies Used
 * **Python**
 * **OpenMMLab** (MMPose, MMCV, MMDet, HRNet)
-* **OpenCV** (Traitement vidéo)
-* **Matplotlib** (Visualisation de données)
-* **TensorFlow / Keras** (Modèle LSTM)
+* **OpenCV** (Video Processing)
+* **Matplotlib** (Data Visualization)
+* **TensorFlow / Keras** (LSTM Model)
